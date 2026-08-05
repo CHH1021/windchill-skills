@@ -2,3 +2,4 @@ timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
 2026-08-05T13:46	baseline	windchill-init-project	-	76.7	baseline	-	dim8=8 dry_run; gaps: checkpoint/failure/ArchivePrefix	dry_run
 2026-08-05T13:46	baseline	windchill-create-button	-	71.8	baseline	-	dim8=8 dry_run; gaps: checkpoint/failure/Filter depth	dry_run
 2026-08-05T13:49	f92954b	windchill-create-button	triage 71.8	3-0 better	keep	dim3 failure modes	paired: if-then table replaces 常见坑	paired2026-08-05T13:51	d0f07df	windchill-create-button	keep after dim3	3-0 better	keep	dim4 checkpoints	paired: 3x CLEARPOINT STOP gates	paired
+2026-08-05T13:52	5f5019f	windchill-create-button	keep after dim4	3-0 better	keep	dim5 specificity	paired: harden hedges + admin Filter rules	paired
