@@ -106,11 +106,11 @@ description: >-
 
 ### 组件库文件（按钮 actionModel 唯一归属）
 
-推荐路径（按项目已有命名适配）：
+组件库路径（按项目已有命名适配）：
 
 `codebase/config/actions/ext/{company}/Ext-customComponents-actionModels.xml`
 
-若项目已有组件库/子菜单汇总文件，优先在此扩展；否则新建上述文件并在 actionModels 入口 include。
+盘点若已存在组件库/子菜单汇总文件 → 只在该文件扩展；不存在 → 新建上述文件，并在 `custom-actionModels.xml`（或项目入口）加 `<include>`，且排在引用方之前。
 
 组件库内只放两类 model：
 
@@ -129,14 +129,14 @@ description: >-
 <action name="{actionName}" type="{objecttype}"/>
 ```
 
-新增/调整按钮时优先改组件库；挂载点只增减 `<submodel>`。
+新增/调整按钮时只改组件库里的 action 归属；外部挂载点只增减 `<submodel>`。
 
-### 命名建议
+### 命名规则
 
 - 组件 model：`ext_{domain}_{group}_actions`
 - 子菜单组合：`{biz}_submenu`
 - 每个 `<model>` / `<action>` 上方必须有中文注释
-- 具体命名跟随**当前项目**已有风格，不要引入其他项目的名字
+- 命名必须跟随**当前项目**已有风格；禁止引入其他项目的名字
 
 ---
 
@@ -144,10 +144,11 @@ description: >-
 
 1. **`type` = `objecttype name`**：`<action name="{actionName}" type="{objecttype}"/>`
 2. **RB key**：`{objecttype}.{actionName}.description|title|tooltip|moreurlinfo`（可选 `.icon`）
-3. **JSP url**：与项目一致，优先 `/netmarkets/jsp/ext/{company}/...`
-4. **Filter**：`includeFilter name` = xconf `selector`；改后 `xconfmanager -p` + 重启
-5. 不用 legacy `enabledAction`/`validateAction`；用 Filter + Processor
-6. **自定义按钮禁止直接写进 OOTB actionModel**；必须进组件库再用 submodel 引用
+3. **JSP url**：写成 `/netmarkets/jsp/ext/{company}/{module}/{actionName}/...`；若项目已有不同前缀，与现有 JSP 路径对齐后写入
+4. **Filter**：`includeFilter name` 与 xconf `selector` 必须同一字符串；类按 [templates.md](templates.md) §6；改后执行 `xconfmanager -p` 并重启
+5. **管理员 / 组权限 Filter**：在 `preValidateAction` 中校验当前用户；管理员用站点管理员判断（或项目已有 Admin 工具类）；指定组则查组名/DN，失败返回 `DISABLED`。禁止只生成空 `ENABLED` 桩却声称已做权限控制
+6. 不用 legacy `enabledAction`/`validateAction`；用 Filter + Processor
+7. **自定义按钮禁止直接写进 OOTB actionModel**；必须进组件库再用 submodel 引用
 
 ---
 
