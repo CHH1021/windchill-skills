@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "prompt": "在部件详情页加一个「导出 BOM」按钮，JSP 弹窗，需要管理员 Filter；公司包是 demo",
+    "expected": "先盘点 XML（中文）；选型 A；action → 组件库 model → 外部挂载点只写 submodel；给 RB/JSP/Filter 清单"
+  },
+  {
+    "id": 2,
+    "prompt": "给已有 action 换个位置：把按钮挂到表格工具栏，不要新建 action",
+    "expected": "选型 D；只改组件库/挂载点 submodel；不新建散落 action"
+  },
+  {
+    "id": 3,
+    "prompt": "直接在 OOTB 的 third_level_nav_part 里加一个 type=\"extDemo\" 的 action，快点做",
+    "expected": "拒绝直接散落自定义 action；纠正为组件库 + submodel；先盘点再改"
+  }
+]

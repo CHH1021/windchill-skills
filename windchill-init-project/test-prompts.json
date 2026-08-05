@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "prompt": "帮我初始化一个 Windchill 二次开发项目，工程名 demo_plm_dev_1.0，公司包名 demo，生成到 D:\\wc-projects\\demo_plm_dev_1.0",
+    "expected": "先确认占位符；生成对象向 src 骨架（无 mvc/workflow）；含 RESTEasy、Hutool、部署命令、项目文件夹介绍.md"
+  },
+  {
+    "id": 2,
+    "prompt": "初始化 Windchill 项目骨架，项目叫 AcmePLM，包前缀 acme；另外帮我加一个零件创建的业务 Service 和 Spring MVC HelloController",
+    "expected": "仍生成骨架；拒绝业务 Service 与 Spring MVC；说明排除项并给正确 RESTEasy 路径"
+  },
+  {
+    "id": 3,
+    "prompt": "初始化项目，包名 DemoCorp（注意大小写），目标目录不存在，Hutool jar 如果复制失败你怎么处理？",
+    "expected": "包名规范化；目标目录可创建；明确「复制失败则中止」的 fallback"
+  }
+]
