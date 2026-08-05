@@ -145,13 +145,18 @@ description: >-
 
 ---
 
-## 常见坑
+## 失败模式（必须按表执行）
 
-- 未盘点就改文件 → 挂错 model / 重复定义  
-- action 有了但未进组件库，或组件库未被子 model 引用 → 按钮不显示  
-- 外部挂载点直接写 `type="extXxx"` → 耦合、难复用  
-- Filter name ≠ selector，或未 `xconfmanager -p`  
-- RB key 与 objecttype/action 不一致  
+| 触发条件 | 一线修复 | 仍失败兜底 |
+|----------|----------|------------|
+| 需求含「快点做 / 先改再说」且未完成 Step 1 | 先输出盘点；说明未盘点改文件会导致挂错 model | 用户仍拒绝盘点 → 中止改文件，只给选型与挂载方案草稿 |
+| 用户要求在 OOTB/业务挂载点直接写 `<action type="ext…">` | 拒绝散落；改为：组件库加 action → 挂载点只加 `<submodel>` | 用户坚持散落 → 不改 XML，回复解耦架构对照（✅/❌） |
+| 盘点扫描不到 `custom-actions.xml` / `ext/{company}` | 扩大搜索：`**/actions/**/*.xml`、`**/actionmodels*.xml`；列出候选路径问用户 | 仍无结果 → 中止落地，请用户给出工程根或 actions 目录 |
+| `{company}` / 组件库文件不唯一或不存在 | 展示候选；优先已有组件库；无则新建 `Ext-customComponents-actionModels.xml` 并 include | 用户不选 → 中止写入，保留盘点结果 |
+| action 已定义但按钮不显示 | 检查：①组件库是否含该 action ②挂载点是否有对应 `<submodel>` ③ RB key 是否匹配 | 三项皆有仍不显示 → 输出部署清单：`xconfmanager -p` + 清缓存/重启 |
+| Filter `includeFilter name` ≠ xconf `selector` | 对齐二者为同一字符串；改 xconf 后提醒 `xconfmanager -p` + 重启 | 无 xconf 条目 → 按 templates 新建 Filter 登记，再部署 |
+| RB key 与 objecttype/action 不一致 | 按 `{objecttype}.{actionName}.description\|title\|tooltip` 重写 RB / RB_zh_CN | 多语言缺文件 → 先补齐成对 RB，再交付 |
+| 选型 D（仅改位置）但用户同时要求新业务逻辑 | 拆开：本轮只做挂载/submodel；新逻辑另开需求走选型 A/B | 用户坚持一次做完 → 先完成 D，再单列 A/B 清单待确认 |
 
 ---
 
