@@ -1,5 +1,5 @@
-﻿timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
-2026-08-11T16:33	baseline	windchill-create-table	-	73.5	baseline	-	dim8=9 dry_run; gaps: failure if-then, checkpoint markers, soft 推荐, dim9 blacklist	dry_run
-2026-08-11T16:35	fa4f68d	windchill-create-table	triage 73.5	3-0 better	keep	dim3 failure modes	paired: if-then table replaces 常见坑	paired
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-08-11T16:33	baseline	windchill-create-table	-	73.5	baseline	-	dim8=9 dry_run; gaps: failure if-then, checkpoint markers, soft hedges, dim9 blacklist	dry_run
+2026-08-11T16:35	fa4f68d	windchill-create-table	triage 73.5	3-0 better	keep	dim3 failure modes	paired: if-then table replaces pitfalls	paired
 2026-08-11T16:37	398e9c0	windchill-create-table	keep after dim3	3-0 better	keep	dim4 checkpoints	paired: 3x CHECKPOINT STOP gates	paired
 2026-08-11T16:38	1d38b85	windchill-create-table	keep after dim4	3-0 better	keep	dim5 specificity	paired: harden hedges + query rules + blacklist	paired
