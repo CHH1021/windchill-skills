@@ -52,6 +52,8 @@ description: >-
 - 是否行内按钮；若有：目标 URL/JSP、弹窗尺寸还是新标签
 - 是否现在挂 actionmodel（可由用户自挂）
 
+🔴 **CHECKPOINT · 🛑 STOP**：上列有任一未知 → 只提问，不扫描、不改文件。
+
 ### Step 1 — 盘点项目约定
 
 扫描后按现有风格落地（不引入异项目命名）：
@@ -60,6 +62,8 @@ description: >-
 2. 同模块已有 actions、RB
 3. 已有 Builder 与 JSP 路径习惯
 4. DataUtility 的 xconf 入口
+
+🔴 **CHECKPOINT · 🛑 STOP**：盘点结果未在回复中列出前，禁止新建/修改 Builder、JSP、actions、RB、xconf。
 
 ### Step 2 — 落地清单
 
@@ -74,6 +78,8 @@ description: >-
 - [ ] 7. windchill-java 中文注释
 - [ ] 8. 更新 `{项目名}项目分析文档.md`（功能模块 / 定制点 / 变更记录）
 ```
+
+🔴 **CHECKPOINT · 🛑 STOP**：落地范围（含是否挂 actionmodel、是否行内按钮）未向用户确认前，禁止进入 Step 3 写代码。
 
 ### Step 3 — 实现要点
 
