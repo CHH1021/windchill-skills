@@ -111,15 +111,18 @@ description: >-
 
 ---
 
-## 常见坑
+## 失败模式（必须按表执行）
 
-| 现象 | 原因 / 处理 |
-|------|-------------|
-| 表格数据为空 | 上下文是 WorkItem 却当业务对象取；改为 PBO 解析 |
-| 行按钮不显示 | 用了 `nmActions`；改 PushButton DataUtility |
-| 新列偶发消失 | `setConfigurable(true)` + 旧视图；改为 `false` 或重置视图 |
-| DataUtility 不生效 | 未 xconf 注册或未 `xconfmanager -p` |
-| 新开标签而非弹窗 | `window.open` 用了 `_blank`；改为命名窗体 + height/width |
+| 触发条件 | 一线修复 | 仍失败兜底 |
+|----------|----------|------------|
+| 需求含「快点做 / 先改再说」且未完成 Step 0–1 | 先补问缺项并输出盘点；说明未盘点易挂错路径/重复定义 | 用户仍拒绝盘点 → 中止改文件，只给选型与文件清单草稿 |
+| 用户要求用 `nmActions` / `setActionModel` 做可见行按钮 | 拒绝；改为 DataUtility + `PushButton`；说明 WC13+ 默认不展示且 Filter 常隐藏 | 用户坚持 nmActions → 不改代码，只回复原则 2 与对照表 |
+| 用户说「先不挂 actionmodel」却仍要改挂载点 XML | 跳过挂载点；只做 Builder/JSP/actions/RB（+可选 DU） | 用户改口要挂 → 另开一步，按现有 actionModels 风格加挂载 |
+| 表格数据为空且上下文可能是 WorkItem | 用 `pageOid` → `WorkItem.getPrimaryBusinessObject()` 取 PBO；同时兼容直接打开业务对象 | 仍空 → 输出查询入口检查清单（PBO 类型、权限、QuerySpec 条件）并暂停扩写 |
+| 行按钮不显示 | 检查是否误用 `nmActions`；改为 PushButton DU + xconf selector=DU_ID | 已是 PushButton 仍不显示 → 核对 xconf/`xconfmanager -p`/重启 MethodServer |
+| 新列偶发消失 | `table.setConfigurable(false)` 或提示重置表格视图 | 仍被视图藏 → 列 ID 与项目既有列命名对齐后再部署 |
+| DataUtility 不生效 | 补 xconf `DataUtility` 登记；执行 `xconfmanager -p` + 重启 | 无 xconf 入口文件 → 按 templates 新建并 include 到既有 service xconf |
+| `window.open` 变成新标签 | 使用命名窗体 `'{PopupName}'` + height/width，并 `return false` | 项目禁用弹窗 → 改为同页 JSP/`windowType=page`，并在交付说明 |
 
 ---
 
