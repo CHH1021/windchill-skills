@@ -44,13 +44,13 @@ description: >-
 
 ### Step 0 — 收集需求
 
-未知则先问再动手：
+只问**尚未给出**的项（已给出的 company/module/列/标题不要重复追问）：
 
 - 表格中文标题、列（标准属性 / IBA / 系统列）
-- 行对象类型与数据查询方式
+- 行对象类型与**取数方式**（关联查询 / QuerySpec / 已有 Service；未知则必须问清，禁止空 `TODO` 糊弄）
 - 页面上下文：业务对象本身 / 流程任务 WorkItem（需从 PBO 解析）
-- 是否行内按钮；若有：目标 URL/JSP、弹窗尺寸还是新标签
-- 是否现在挂 actionmodel（可由用户自挂）
+- 是否行内按钮；若有：目标 URL/JSP、弹窗尺寸（默认 `height=700,width=1000`）还是同页打开
+- 是否现在挂 actionmodel；用户说自挂 → Step 2 第 6 项标记跳过且**不改**挂载点 XML
 
 🔴 **CHECKPOINT · 🛑 STOP**：上列有任一未知 → 只提问，不扫描、不改文件。
 
@@ -90,14 +90,15 @@ description: >-
 - 新列易被视图缓存藏掉时：`table.setConfigurable(false)`
 - 需详情跳转的列：`column.setInfoPageLink(true)`
 - WorkItem 上下文：`pageOid` → `WorkItem.getPrimaryBusinessObject()` → 业务对象；同时兼容直接打开业务对象
+- `buildComponentData` 取数：按 Step 0 确认的方式实现；关联对象用项目既有 Link/Helper 查询；禁止留下无法编译的空 `TODO` 数据源
 
-#### 行内按钮（推荐）
+#### 行内按钮（唯一可见方案）
 
-- 不要用 `nmActions` + `setActionModel` 作为可见按钮方案
+- **禁止** `nmActions` + `setActionModel` 作为可见行按钮
 - `DefaultDataUtility` 返回 `PushButton`：
   - `URLFactory.getHREF({TargetJsp}, params, true)` 拼 URL
-  - 弹窗：`window.open(url, '{PopupName}', 'height=...,width=...,...')` + `return false`
-  - xconf：`DataUtility` service，selector = DU_ID
+  - 弹窗：`window.open(url, '{PopupName}', 'height=700,width=1000,...')` + `return false`（尺寸以需求为准）
+  - xconf：`DataUtility` service，selector = DU_ID；改后必须 `xconfmanager -p` + 重启 MethodServer
 
 #### Action / JSP
 
@@ -114,6 +115,17 @@ description: >-
 1. 编译部署 class  
 2. 改了 xconf → `xconfmanager -p` + 重启 MethodServer  
 3. 改了 actions → 刷新/重启使 action 生效  
+
+---
+
+## 不要做（黑名单）
+
+- 用 `nmActions` 列做 WC13+ 可见行按钮
+- 在「先不挂 actionmodel」时仍改 OOTB/业务挂载点 XML
+- 未盘点就复制其他项目的 Builder/包名/action 命名
+- WorkItem 页把 `pageOid` 直接当业务对象查询
+- DataUtility 只写 Java 不写 xconf / 不传播
+- 弹窗用 `_blank` 却声称是模态/固定尺寸窗
 
 ---
 
