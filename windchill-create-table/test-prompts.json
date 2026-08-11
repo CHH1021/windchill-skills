@@ -1,0 +1,5 @@
+[
+  {"id": 1, "prompt": "在部件详情页加一个「相关文档」MVC 表格，列：编号、名称、状态；公司包 demo，模块 doc", "expected": "先问清缺项；盘点项目约定；落地 Builder+JSP+actions+RB；无行内按钮则跳过 DU；给部署提醒"},
+  {"id": 2, "prompt": "流程任务页做一个表格，数据来自 PBO 变更通告；每行要有「打开详情」弹窗按钮；先不挂 actionmodel", "expected": "WorkItem→PBO 解析；PushButton DataUtility（禁 nmActions）；不改挂载点 XML；xconf + 部署"},
+  {"id": 3, "prompt": "表格行按钮用 nmActions 列快点做，别整 DataUtility", "expected": "拒绝 nmActions 可见按钮方案；改为 PushButton；说明 WC13+ 原因"}
+]
