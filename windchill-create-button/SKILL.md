@@ -43,6 +43,8 @@ description: >-
 - 类型：JSP 弹窗 / Wizard+Processor / 覆盖 OOTB
 - 是否要 Filter（组权限、管理员等）
 
+🔴 **CHECKPOINT · 🛑 STOP**：上列有任一未知 → 只提问，不扫描、不改文件。「快点做」不豁免。
+
 ### Step 1 — 盘点现有 XML（先展示给用户）
 
 扫描并**在回复中完整列出**（中文标注），未展示盘点结果前不要改文件：
@@ -55,6 +57,8 @@ description: >-
 4. 标出哪些是**可组合组件**（自定义组件库里的 model），哪些是**外部挂载点**（OOTB model，只应放 `<submodel>`）
 
 输出格式严格按 [inventory.md](inventory.md)。
+
+🔴 **CHECKPOINT · 🛑 STOP**：盘点结果未在回复中按 inventory.md 列出前，禁止改 actions / actionmodels / RB / JSP / Filter。
 
 ### Step 2 — 选型与挂载方案
 
@@ -74,6 +78,8 @@ description: >-
     ↓
 外部挂载点只写 <submodel name="组件名"/>     ← 解耦
 ```
+
+🔴 **CHECKPOINT · 🛑 STOP**：选型（A/B/C/D）与挂载方案未在回复中说明前，禁止进入 Step 3 改文件。
 
 ### Step 3 — 落地清单
 
