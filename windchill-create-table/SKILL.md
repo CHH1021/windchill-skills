@@ -52,7 +52,7 @@ description: >-
 - 表格中文标题、列（标准属性 / IBA / 系统列）
 - 行对象类型与**取数方式**（关联查询 / QuerySpec / 已有 Service；未知则必须问清，禁止空 `TODO` 糊弄）
 - 页面上下文：业务对象本身 / 流程任务 WorkItem（需从 PBO 解析）
-- 是否行内按钮；若有：目标 URL/JSP、弹窗尺寸（默认 `height=700,width=1000`）还是同页打开
+- 是否行内按钮；若有：目标 URL/JSP、弹窗尺寸（默认与 [templates.md](templates.md) 一致：`height=800,width=900`）还是同页打开
 - 是否现在挂 actionmodel；用户说自挂 → Step 2 第 6 项标记跳过且**不改**挂载点 XML
 
 🔴 **CHECKPOINT · 🛑 STOP**：上列有任一未知 → 只提问，不扫描、不改文件。
@@ -109,7 +109,7 @@ description: >-
 - **禁止** `nmActions` + `setActionModel` 作为可见行按钮
 - `DefaultDataUtility` 返回 `PushButton`：
   - `URLFactory.getHREF({TargetJsp}, params, true)` 拼 URL
-  - 弹窗：`window.open(url, '{PopupName}', 'height=700,width=1000,...')` + `return false`（尺寸以需求为准）
+  - 弹窗：`window.open(url, '{PopupName}', 'height=800,width=900,...')` + `return false`（用户指定尺寸则用指定值；未指定则与 templates.md 一致）
   - xconf：`DataUtility` service，selector = DU_ID；改后必须 `xconfmanager -p` + 重启 MethodServer
 
 #### Action / JSP
