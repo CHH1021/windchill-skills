@@ -108,7 +108,7 @@ description: >-
 |----|------|
 | 本 Skill `assets/hutool-all-5.8.41.jar` | `{ProjectName}/codebase/WEB-INF/lib/hutool-all-5.8.41.jar` |
 
-复制失败则中止。
+复制失败则中止（见失败模式表，不交付缺 jar 的半成品）。
 
 ### Step 5 — 文档
 
@@ -155,6 +155,20 @@ ant xconf
 ant resourcebuild
 ==============================================
 ```
+
+---
+
+## 失败模式（必须按表执行）
+
+| 触发条件 | 一线修复 | 仍失败兜底 |
+|----------|----------|------------|
+| `{company}` 含大写、空格或非法包名字符 | 规范为全小写（`DemoCorp` → `democorp`），生成前列出规范化结果 | 用户坚持非法包名 → 中止生成 |
+| `{targetDir}` 不存在 | 创建该绝对路径后再写文件 | 无写权限 / 创建失败 → 中止并报告路径 |
+| 占位符未齐（缺 `ProjectName` / `company` / `targetDir`） | 只提问，不写文件。`ArchivePrefix` 未给则用 `{company}` 的 PascalCase；`wcVersion` 未给则文档写 `13.1.2.0` 并标明可改 | 用户拒给 `targetDir` → 中止 |
+| 用户要求业务 Service / Spring MVC / `@RestController` / `HelloController` / `src/.../mvc` | 仍只生成骨架；拒绝业务类与 Spring MVC；指向 RESTEasy `HelloResource` + `rest_service.xconf` | 用户坚持加业务代码 → 不写这些文件，只回复「明确排除」 |
+| 用户要求创建 `mvc` / `workflow` / `integration` 等横切包 | 拒绝；只建 [src-structure.md](src-structure.md) 所列对象包 | 用户坚持 → 不创建这些目录 |
+| Hutool jar 复制失败 | 中止后续步骤；报告源 `assets/hutool-all-5.8.41.jar` 与目标 `codebase/WEB-INF/lib/` | 不把缺 jar 的工程当交付完成，也不输出部署命令充完结 |
+| 写入 Java / xconf / 文档失败 | 中止并列出已写 / 未写文件 | 不输出部署命令假装成功 |
 
 ---
 
