@@ -41,6 +41,8 @@ description: >-
 | `{targetDir}` | 生成路径（绝对路径） | 用户指定 |
 | `{wcVersion}` | Windchill 版本（文档） | `13.1.2.0` |
 
+🔴 **CHECKPOINT · 🛑 STOP**：`{ProjectName}` / `{company}` / `{targetDir}` 任一未知 → 只提问，不创建目录、不写文件。
+
 ---
 
 ## 工作流
@@ -80,6 +82,8 @@ description: >-
 ```
 
 不要创建：业务 JSP/SQL/jar、`.idea`、`codebase/config/mvc/`（含 custom.xml）、OOTB `mvc.xml` 副本。
+
+🔴 **CHECKPOINT · 🛑 STOP**：回复中未列出规范化后的 `{company}`（小写）和将写入的 `{targetDir}` 前，禁止创建目录或写文件。
 
 ### Step 2 — 创建对象向 src 结构（必须）
 
