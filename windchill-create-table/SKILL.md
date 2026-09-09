@@ -44,6 +44,9 @@ description: >-
 
 ### Step 0 — 收集需求
 
+- **输入**：用户需求原文（已给的 company/module/列/标题原样沿用）
+- **输出**：已填占位符清单；缺项仅提问。未知则停在本步。
+
 只问**尚未给出**的项（已给出的 company/module/列/标题不要重复追问）：
 
 - 表格中文标题、列（标准属性 / IBA / 系统列）
@@ -56,6 +59,9 @@ description: >-
 
 ### Step 1 — 盘点项目约定
 
+- **输入**：Step 0 已确认的 company/module/上下文
+- **输出**：在回复中列出 include、同模块 actions/RB、Builder/JSP 路径、DataUtility xconf 入口；未列出前不改文件。
+
 扫描后按现有风格落地（不引入异项目命名）：
 
 1. `custom-actions.xml` / `custom-actionModels.xml` 的 include
@@ -66,6 +72,9 @@ description: >-
 🔴 **CHECKPOINT · 🛑 STOP**：盘点结果未在回复中列出前，禁止新建/修改 Builder、JSP、actions、RB、xconf。
 
 ### Step 2 — 落地清单
+
+- **输入**：Step 1 盘点 + 用户确认的范围（是否行内按钮、是否挂 actionmodel）
+- **输出**：勾选后的进度清单；跳过项必须写明「跳过」且不改对应文件。
 
 ```
 创建表格表单进度:
@@ -82,6 +91,9 @@ description: >-
 🔴 **CHECKPOINT · 🛑 STOP**：落地范围（含是否挂 actionmodel、是否行内按钮）未向用户确认前，禁止进入 Step 3 写代码。
 
 ### Step 3 — 实现要点
+
+- **输入**：已确认的落地清单与占位符
+- **输出**：Builder / JSP / actions / RB / 可选 PushButton DataUtility + xconf；无空 `TODO` 数据源。
 
 #### Builder
 
@@ -111,6 +123,9 @@ description: >-
 - 文档：根目录 `*项目分析文档.md` 同步定制点与变更记录
 
 ### Step 4 — 部署提醒
+
+- **输入**：本轮改动的 class / xconf / actions 文件列表
+- **输出**：按实际改动给出的部署命令（未改 xconf 则不写 `xconfmanager`）。
 
 1. 编译部署 class  
 2. 改了 xconf → `xconfmanager -p` + 重启 MethodServer  
