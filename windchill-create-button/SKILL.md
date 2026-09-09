@@ -151,6 +151,17 @@ description: >-
 
 ---
 
+## 不要做（黑名单）
+
+- 未按 inventory.md 列出盘点就改 XML / RB / JSP
+- 在 OOTB 或业务挂载点直接写 `<action name="…" type="ext…">`
+- 用 legacy `enabledAction` / `validateAction` 代替 Filter + Processor
+- 把其他项目的 objecttype / model / 包名抄进当前工程
+- Filter 只写 ENABLED 空 stub，却声称已做管理员或组权限
+- 新建 actions / actionmodels 文件却不 include 到 `custom-actions.xml` / `custom-actionModels.xml`
+
+---
+
 ## 失败模式（必须按表执行）
 
 | 触发条件 | 一线修复 | 仍失败兜底 |
