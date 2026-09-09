@@ -58,6 +58,11 @@ description: >-
 - [ ] 7. 向用户输出完整执行命令
 ```
 
+### Step 0 — 收集占位符
+
+- **输入**：用户给的工程名、包名、生成路径、可选 ArchivePrefix / wcVersion
+- **输出**：规范化五元组。`{company}` 转全小写；`{ArchivePrefix}` 未给则用 `{company}` 的 PascalCase；`{wcVersion}` 未给则 `13.1.2.0`。缺 `{ProjectName}` / `{company}` / `{targetDir}` 则停在本步（见检查点）。
+
 ### Step 1 — 工程根与 codebase
 
 ```
