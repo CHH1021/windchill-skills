@@ -102,7 +102,10 @@ description: >-
 - 新列易被视图缓存藏掉时：`table.setConfigurable(false)`
 - 需详情跳转的列：`column.setInfoPageLink(true)`
 - WorkItem 上下文：`pageOid` → `WorkItem.getPrimaryBusinessObject()` → 业务对象；同时兼容直接打开业务对象
-- `buildComponentData` 取数：按 Step 0 确认的方式实现；关联对象用项目既有 Link/Helper 查询；禁止留下无法编译的空 `TODO` 数据源
+- `buildComponentData` 取数：按 Step 0 已确认的方式实现，三条硬规则：
+  - 关联对象 → 项目既有 Link / Helper，禁止编造关联类名
+  - 直接查库 → `QuerySpec` + `PersistenceHelper`，禁止对 OOTB 表写原生 SQL
+  - 已有 Service → 只调现有方法；没有现成方法则回到 Step 0 问清，禁止空 `TODO` 数据源
 
 #### 行内按钮（唯一可见方案）
 
