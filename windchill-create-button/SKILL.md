@@ -145,13 +145,16 @@ description: >-
 
 ---
 
-## 常见坑
+## 失败模式（必须按表执行）
 
-- 未盘点就改文件 → 挂错 model / 重复定义  
-- action 有了但未进组件库，或组件库未被子 model 引用 → 按钮不显示  
-- 外部挂载点直接写 `type="extXxx"` → 耦合、难复用  
-- Filter name ≠ selector，或未 `xconfmanager -p`  
-- RB key 与 objecttype/action 不一致  
+| 触发条件 | 一线修复 | 仍失败兜底 |
+|----------|----------|------------|
+| 需求含「快点做 / 先改再说」且未完成 Step 0–1 | 先补问缺项，并按 [inventory.md](inventory.md) 输出中文盘点；说明未盘点易挂错 model / 重复定义 | 用户仍拒绝盘点 → 中止改文件，只给选型 A–D 与文件清单草稿 |
+| 用户要求在 OOTB / 业务挂载点直接加 `<action type="ext…">` | 拒绝散落；改为：定义 action → 放入组件库 model → 挂载点只写 `<submodel>` | 用户坚持改 OOTB model → 不改该 XML，只回复原则 2–3 与 ❌ 对照 |
+| 按钮不显示 | 检查 action 是否已写入组件库 model，以及外部挂载点是否引用该 `<submodel>` | 仍不显示 → 核对 custom-actions/actionModels 的 include 链、objecttype/action 名、RB key，再刷新/重启 |
+| Filter 不生效（`includeFilter name` ≠ xconf `selector`，或未传播） | 两者写成同一字符串；执行 `xconfmanager -p` + 重启 | 无 Filter xconf 入口 → 按 [templates.md](templates.md) 新建并 include。管理员组：复用项目已有 AdminFilter selector，禁止只写 ENABLED 空 stub 却声称已限权 |
+| RB 文案缺失或 key 对不上 | 按 `{objecttype}.{actionName}.description\|title\|tooltip` 补 RB / RB_zh_CN | 仍无文案 → 核对 objecttype/action 大小写后重部 |
+| 盘点扫描为空或找不到 `custom-actions.xml` | 问清 Windchill 工程根后再扫；禁止拿其他项目 XML 顶替 | 用户给不出工程根 → 中止改文件，只输出盘点模板与待填路径 |
 
 ---
 
