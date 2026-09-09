@@ -3,3 +3,15 @@
 2026-08-11T16:35	fa4f68d	windchill-create-table	triage 73.5	3-0 better	keep	dim3 failure modes	paired: if-then table replaces 常见坑	paired
 2026-08-11T16:37	398e9c0	windchill-create-table	keep after dim3	3-0 better	keep	dim4 checkpoints	paired: 3x CHECKPOINT STOP gates	paired
 2026-08-11T16:38	1d38b85	windchill-create-table	keep after dim4	3-0 better	keep	dim5 specificity	paired: harden hedges + query rules + blacklist	paired
+2026-09-09T15:45	baseline	windchill-create-button	-	69.4	baseline	-	dim8=8 dry_run; gaps: dim4 checkpoint markers, dim3 if-then table	dry_run
+2026-09-09T15:45	baseline	windchill-create-table	-	87.6	baseline	-	dim8=9 dry_run; gaps: dim2 I/O labels, dim7 SKILL/templates popup size	dry_run
+2026-09-09T15:45	baseline	windchill-init-project	-	73.1	baseline	-	dim8=8 dry_run; gaps: dim3 failure table, dim4 checkpoint markers	dry_run
+2026-09-09T16:05	809b785	windchill-create-button	triage 69.4	3-0 better	keep	dim3 failure modes	paired: if-then table replaces 常见坑	paired
+2026-09-09T16:05	d50ee23	windchill-init-project	triage 73.1	3-0 better	keep	dim3 failure modes	paired: if-then table for package/dir/jar/MVC refuse	paired
+2026-09-09T16:05	f3c49fd	windchill-create-table	triage 87.6	3-0 better	keep	dim2 workflow I/O	paired: slight; explicit 输入/输出 per step	paired
+2026-09-09T16:15	0cc63ef	windchill-create-button	keep after dim3	3-0 better	keep	dim4 checkpoints	paired: 3x CHECKPOINT STOP gates	paired
+2026-09-09T16:15	1599c23	windchill-init-project	keep after dim3	3-0 better	keep	dim4 checkpoints	paired: 2x CHECKPOINT before write	paired
+2026-09-09T16:15	866f44f	windchill-create-table	keep after dim2	3-0 better	keep	dim7 architecture	paired: popup default 800x900 matches templates	paired
+2026-09-09T16:25	b903507	windchill-create-button	keep after dim4	3-0 tie	keep	dim9 blacklist	paired: dedicated 不要做 restates failure table	paired
+2026-09-09T16:25	ff4a24f	windchill-init-project	keep after dim4	3-0 better	keep	dim2 workflow I/O	paired: slight; Step 0 placeholder I/O	paired
+2026-09-09T16:25	34d07ff	windchill-create-table	keep after dim7	3-0 better	keep	dim5 specificity	paired: QuerySpec/Link/Service hard rules	paired
